@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Voting App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gallery</h1>
+            <div class="controls">
+                <select id="gridSize">
+                    <option value="2">2x2</option>
+                    <option value="3" selected>3x3</option>
+                    <option value="4">4x4</option>
+                    <option value="5">5x5</option>
+                </select>
+                <select id="filterBy">
+                    <option value="recent">Neueste</option>
+                    <option value="likes">Meiste Likes</option>
+                    <option value="loves">Meiste Loves</option>
+                    <option value="downloads">Meiste Downloads</option>
+                    <option value="views">Meiste Views</option>
+                </select>
+                <select id="categoryFilter">
+                    <option value="">Alle Kategorien</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Platzhalter für externe Einbindung -->
+        <div id="gallery-container" data-category=""></div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox">
+            <div class="lightbox-content">
+                <span class="close">&times;</span>
+                <img id="lightbox-image" src="" alt="">
+                <div class="lightbox-actions">
+                    <button id="lightbox-download" class="btn-download">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+                <div class="lightbox-stats">
+                    <span class="stat">👍 <span id="lb-likes">0</span></span>
+                    <span class="stat">❤️ <span id="lb-loves">0</span></span>
+                    <span class="stat">👁️ <span id="lb-views">0</span></span>
+                    <span class="stat">⬇️ <span id="lb-downloads">0</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="gallery.js"></script>
+</body>
+</html>

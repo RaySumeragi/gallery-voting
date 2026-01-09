@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Embed Beispiel</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            padding: 20px;
+        }
+
+        .example-section {
+            margin-bottom: 60px;
+        }
+
+        .example-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .example-section p {
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #333;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: #a9b7c6;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .keyword {
+            color: #cc7832;
+        }
+
+        .string {
+            color: #6a8759;
+        }
+
+        .comment {
+            color: #808080;
+            font-style: italic;
+        }
+
+        .separator {
+            border-top: 2px solid #333;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gallery Embed Beispiele</h1>
+        <p style="color: #888; margin-bottom: 40px;">
+            Verschiedene Möglichkeiten, die Galerie in deine Website einzubinden
+        </p>
+
+        <div class="example-section">
+            <h2>1. Vollständige Galerie mit allen Features</h2>
+            <p>Standard-Integration mit allen Funktionen</p>
+
+            <div class="code-block">
+<code><span class="comment">&lt;!-- Stylesheet einbinden --&gt;</span>
+<span class="keyword">&lt;link</span> <span class="string">rel</span>=<span class="string">"stylesheet"</span> <span class="string">href</span>=<span class="string">"styles.css"</span><span class="keyword">&gt;</span>
+
+<span class="comment">&lt;!-- Gallery Container --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="string">id</span>=<span class="string">"gallery-container"</span><span class="keyword">&gt;&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- Lightbox --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="string">id</span>=<span class="string">"lightbox"</span> <span class="string">class</span>=<span class="string">"lightbox"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;div</span> <span class="string">class</span>=<span class="string">"lightbox-content"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;span</span> <span class="string">class</span>=<span class="string">"close"</span><span class="keyword">&gt;</span>&times;<span class="keyword">&lt;/span&gt;</span>
+        <span class="keyword">&lt;img</span> <span class="string">id</span>=<span class="string">"lightbox-image"</span> <span class="string">src</span>=<span class="string">""</span> <span class="string">alt</span>=<span class="string">""</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;div</span> <span class="string">class</span>=<span class="string">"lightbox-actions"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;button</span> <span class="string">id</span>=<span class="string">"lightbox-download"</span> <span class="string">class</span>=<span class="string">"btn-download"</span><span class="keyword">&gt;</span>Download<span class="keyword">&lt;/button&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+        <span class="keyword">&lt;div</span> <span class="string">class</span>=<span class="string">"lightbox-stats"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;span</span> <span class="string">class</span>=<span class="string">"stat"</span><span class="keyword">&gt;</span>👍 <span class="keyword">&lt;span</span> <span class="string">id</span>=<span class="string">"lb-likes"</span><span class="keyword">&gt;</span>0<span class="keyword">&lt;/span&gt;&lt;/span&gt;</span>
+            <span class="keyword">&lt;span</span> <span class="string">class</span>=<span class="string">"stat"</span><span class="keyword">&gt;</span>❤️ <span class="keyword">&lt;span</span> <span class="string">id</span>=<span class="string">"lb-loves"</span><span class="keyword">&gt;</span>0<span class="keyword">&lt;/span&gt;&lt;/span&gt;</span>
+            <span class="keyword">&lt;span</span> <span class="string">class</span>=<span class="string">"stat"</span><span class="keyword">&gt;</span>👁️ <span class="keyword">&lt;span</span> <span class="string">id</span>=<span class="string">"lb-views"</span><span class="keyword">&gt;</span>0<span class="keyword">&lt;/span&gt;&lt;/span&gt;</span>
+            <span class="keyword">&lt;span</span> <span class="string">class</span>=<span class="string">"stat"</span><span class="keyword">&gt;</span>⬇️ <span class="keyword">&lt;span</span> <span class="string">id</span>=<span class="string">"lb-downloads"</span><span class="keyword">&gt;</span>0<span class="keyword">&lt;/span&gt;&lt;/span&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+<span class="keyword">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- JavaScript einbinden --&gt;</span>
+<span class="keyword">&lt;script</span> <span class="string">src</span>=<span class="string">"gallery.js"</span><span class="keyword">&gt;&lt;/script&gt;</span>
+</code>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Live Beispiel:</h3>
+            <div id="gallery-container"></div>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="example-section">
+            <h2>2. Galerie mit Kategoriefilter</h2>
+            <p>Zeige nur Bilder einer bestimmten Kategorie</p>
+
+            <div class="code-block">
+<code><span class="comment">&lt;!-- Kategorie über data-attribute festlegen --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="string">id</span>=<span class="string">"gallery-container"</span> <span class="string">data-category</span>=<span class="string">"ANIME"</span><span class="keyword">&gt;&lt;/div&gt;</span>
+</code>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Live Beispiel (ANIME):</h3>
+            <div id="gallery-anime" data-category="ANIME"></div>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="example-section">
+            <h2>3. Backend-Konfiguration</h2>
+            <p>Wähle zwischen SQL oder Airtable Backend</p>
+
+            <div class="code-block">
+<code><span class="comment">// In gallery.js - Backend auswählen</span>
+<span class="keyword">const</span> CONFIG = {
+    <span class="comment">// 'sql' oder 'airtable'</span>
+    backend: <span class="string">'sql'</span>,
+
+    <span class="comment">// SQL Backend URL</span>
+    sqlApiUrl: <span class="string">'/api'</span>,
+
+    <span class="comment">// Airtable Backend URL</span>
+    airtableApiUrl: <span class="string">'/api/airtable'</span>,
+};
+</code>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="example-section">
+            <h2>4. Minimale Einbindung (nur Container)</h2>
+            <p>Wenn du bereits CSS und Lightbox hast</p>
+
+            <div class="code-block">
+<code><span class="keyword">&lt;link</span> <span class="string">rel</span>=<span class="string">"stylesheet"</span> <span class="string">href</span>=<span class="string">"styles.css"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;div</span> <span class="string">id</span>=<span class="string">"gallery-container"</span><span class="keyword">&gt;&lt;/div&gt;</span>
+<span class="keyword">&lt;script</span> <span class="string">src</span>=<span class="string">"gallery.js"</span><span class="keyword">&gt;&lt;/script&gt;</span>
+</code>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="close">&times;</span>
+            <img id="lightbox-image" src="" alt="">
+            <div class="lightbox-actions">
+                <button id="lightbox-download" class="btn-download">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Download
+                </button>
+            </div>
+            <div class="lightbox-stats">
+                <span class="stat">👍 <span id="lb-likes">0</span></span>
+                <span class="stat">❤️ <span id="lb-loves">0</span></span>
+                <span class="stat">👁️ <span id="lb-views">0</span></span>
+                <span class="stat">⬇️ <span id="lb-downloads">0</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="gallery.js"></script>
+</body>
+</html>

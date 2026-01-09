@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .add-section {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+        }
+
+        .add-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4CAF50;
+            color: #4CAF50;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #f44336;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .images-list {
+            margin-top: 40px;
+        }
+
+        .images-list h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .image-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .image-card-content {
+            padding: 15px;
+        }
+
+        .image-meta {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .image-stats {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .backend-selector {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .backend-selector label {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .backend-selector select {
+            width: auto;
+            padding: 8px 12px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gallery Admin</h1>
+        <p class="subtitle">Bilder verwalten und hinzufügen</p>
+
+        <div class="backend-selector">
+            <label>Backend:</label>
+            <select id="backendSelect">
+                <option value="sql">SQL</option>
+                <option value="airtable">Airtable</option>
+            </select>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="add-section">
+            <h2>Neues Bild hinzufügen</h2>
+            <form id="addImageForm">
+                <div class="form-group">
+                    <label for="imageUrl">Bild URL *</label>
+                    <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label for="imageCategory">Kategorie</label>
+                    <input type="text" id="imageCategory" placeholder="z.B. ANIME, FANTASY, LANDSCAPE" list="categories">
+                    <datalist id="categories"></datalist>
+                </div>
+                <button type="submit" class="btn">Bild hinzufügen</button>
+            </form>
+        </div>
+
+        <div class="images-list">
+            <h2>Alle Bilder</h2>
+            <div id="imagesList" class="image-grid">
+                <div class="loading">Lädt...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Backend-Konfiguration
+        let currentBackend = 'sql';
+        const apiUrls = {
+            sql: '/api',
+            airtable: '/api/airtable'
+        };
+
+        function getApiUrl() {
+            return apiUrls[currentBackend];
+        }
+
+        // Backend-Selektor
+        document.getElementById('backendSelect').addEventListener('change', (e) => {
+            currentBackend = e.target.value;
+            loadImages();
+            loadCategories();
+        });
+
+        // Message anzeigen
+        function showMessage(text, type = 'success') {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = `message ${type} show`;
+            setTimeout(() => {
+                msg.classList.remove('show');
+            }, 3000);
+        }
+
+        // Kategorien laden
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${getApiUrl()}/categories`);
+                const categories = await response.json();
+
+                const datalist = document.getElementById('categories');
+                datalist.innerHTML = '';
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    datalist.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Bilder laden
+        async function loadImages() {
+            try {
+                const container = document.getElementById('imagesList');
+                container.innerHTML = '<div class="loading">Lädt...</div>';
+
+                const response = await fetch(`${getApiUrl()}/images`);
+                const images = await response.json();
+
+                if (images.length === 0) {
+                    container.innerHTML = '<div class="loading">Keine Bilder vorhanden</div>';
+                    return;
+                }
+
+                container.innerHTML = images.map(img => `
+                    <div class="image-card">
+                        <img src="${img.url}" alt="Image">
+                        <div class="image-card-content">
+                            ${img.category ? `<div class="image-meta">Kategorie: ${img.category}</div>` : ''}
+                            <div class="image-stats">
+                                <span class="stat">👍 ${img.likes || 0}</span>
+                                <span class="stat">❤️ ${img.loves || 0}</span>
+                                <span class="stat">👁️ ${img.views || 0}</span>
+                                <span class="stat">⬇️ ${img.downloads || 0}</span>
+                            </div>
+                            <div class="image-actions">
+                                <button class="btn btn-danger btn-small" onclick="deleteImage('${img.id}')">
+                                    Löschen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading images:', error);
+                document.getElementById('imagesList').innerHTML =
+                    '<div class="loading">Fehler beim Laden der Bilder</div>';
+            }
+        }
+
+        // Bild hinzufügen
+        document.getElementById('addImageForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const url = document.getElementById('imageUrl').value;
+            const category = document.getElementById('imageCategory').value;
+
+            try {
+                const response = await fetch(`${getApiUrl()}/images`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ url, category })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Fehler beim Hinzufügen');
+                }
+
+                showMessage('Bild erfolgreich hinzugefügt!', 'success');
+                document.getElementById('addImageForm').reset();
+                loadImages();
+                loadCategories();
+            } catch (error) {
+                console.error('Error adding image:', error);
+                showMessage('Fehler beim Hinzufügen des Bildes', 'error');
+            }
+        });
+
+        // Bild löschen
+        async function deleteImage(id) {
+            if (!confirm('Bild wirklich löschen?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${getApiUrl()}/images/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Fehler beim Löschen');
+                }
+
+                showMessage('Bild erfolgreich gelöscht!', 'success');
+                loadImages();
+            } catch (error) {
+                console.error('Error deleting image:', error);
+                showMessage('Fehler beim Löschen des Bildes', 'error');
+            }
+        }
+
+        // Beim Laden der Seite
+        window.addEventListener('load', () => {
+            loadImages();
+            loadCategories();
+        });
+    </script>
+</body>
+</html>
