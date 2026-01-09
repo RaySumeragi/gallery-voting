@@ -23,11 +23,18 @@ const IMAGES_TABLE = 'Images';
 const ACTIONS_TABLE = 'UserActions';
 
 // Helper: User Fingerprint
+const crypto = require('crypto');
+
+// Helper: User Fingerprint (Airtable-safe)
 function getUserFingerprint(req) {
     const ip = req.ip || req.connection.remoteAddress;
     const userAgent = req.get('user-agent') || '';
-    return Buffer.from(`${ip}-${userAgent}`).toString('base64');
+    return crypto
+        .createHash('sha256')
+        .update(`${ip}-${userAgent}`)
+        .digest('hex');
 }
+
 
 // Helper: Airtable Record zu JSON konvertieren
 function recordToJson(record) {
@@ -81,8 +88,7 @@ app.get('/api/airtable/images', async (req, res) => {
             likes: record.fields.likes || 0,
             loves: record.fields.loves || 0,
             views: record.fields.views || 0,
-            downloads: record.fields.downloads || 0,
-            created_at: record.fields.created_at || new Date().toISOString()
+            downloads: record.fields.downloads || 0
         }));
 
         res.json(images);
@@ -105,8 +111,7 @@ app.get('/api/airtable/images/:id', async (req, res) => {
             likes: record.fields.likes || 0,
             loves: record.fields.loves || 0,
             views: record.fields.views || 0,
-            downloads: record.fields.downloads || 0,
-            created_at: record.fields.created_at || new Date().toISOString()
+            downloads: record.fields.downloads || 0
         });
     } catch (error) {
         console.error('Error fetching image:', error);
@@ -129,8 +134,7 @@ app.post('/api/airtable/images', async (req, res) => {
             likes: 0,
             loves: 0,
             views: 0,
-            downloads: 0,
-            created_at: new Date().toISOString()
+            downloads: 0
         });
 
         res.json({

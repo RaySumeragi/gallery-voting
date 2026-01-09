@@ -2,7 +2,7 @@
 // Konfiguration - Wählen Sie Ihr Backend
 const CONFIG = {
     // 'sql' oder 'airtable'
-    backend: 'sql',
+    backend: 'airtable',
 
     // SQL Backend URL
     sqlApiUrl: '/api',
@@ -246,7 +246,7 @@ class GalleryApp {
         document.querySelectorAll('.like-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const id = parseInt(btn.dataset.id);
+                const id = btn.dataset.id;
                 this.handleLike(id);
             });
         });
@@ -255,7 +255,7 @@ class GalleryApp {
         document.querySelectorAll('.love-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const id = parseInt(btn.dataset.id);
+                const id = btn.dataset.id;
                 this.handleLove(id);
             });
         });
@@ -264,7 +264,7 @@ class GalleryApp {
         document.querySelectorAll('.view-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const id = parseInt(btn.dataset.id);
+                const id = btn.dataset.id;
                 this.openLightbox(id);
             });
         });

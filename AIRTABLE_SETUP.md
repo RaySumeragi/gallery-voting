@@ -1,6 +1,6 @@
 # Airtable Setup-Anleitung
 
-## Schritt 1: Airtable Base erstellen
+## Schritt 1: Airtable Base erstellen 
 
 1. Gehe zu [Airtable](https://airtable.com)
 2. Erstelle eine neue Base (z.B. "Gallery Voting")
